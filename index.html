@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라이프마케팅실 회의 · 아젠다</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:       #f5f4f1;
+  --card:     #ffffff;
+  --card2:    #f2f1ee;
+  --border:   rgba(0,0,0,0.08);
+  --border2:  rgba(0,0,0,0.15);
+  --ink:      #1a1a1a;
+  --ink2:     #4a4a4a;
+  --ink3:     #888888;
+  --v1:       #2563eb;   --v1bg: rgba(37,99,235,0.06);
+  --v2:       #16a34a;   --v2bg: rgba(22,163,74,0.06);
+  --done:     #16a34a;   --donebg: rgba(22,163,74,0.06);
+  --warn:     #d97706;   --warnbg: rgba(217,119,6,0.07);
+  --block:    #dc2626;   --blockbg: rgba(220,38,38,0.06);
+  --think:    #7c3aed;   --thinkbg: rgba(124,58,237,0.06);
+}
+
+html{font-size:14px}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+
+/* ── HEADER ── */
+.hdr {
+  background: var(--ink);
+  padding: 32px 56px 28px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hdr-tag {
+  font-size:11px; letter-spacing:.14em;
+  color: rgba(255,255,255,0.35); text-transform:uppercase; margin-bottom:8px;
+}
+.hdr-title {
+  font-size:22px; font-weight:900; color:#fff; letter-spacing:-.02em;
+}
+.hdr-title em {color:#facc15; font-style:normal}
+.hdr-right {text-align:right}
+.hdr-week {
+  font-size:13px; font-weight:500;
+  color:rgba(255,255,255,0.7); margin-bottom:4px;
+}
+.hdr-meta {font-size:11px; color:rgba(255,255,255,0.3); line-height:1.6}
+
+/* ── WRAPPER ── */
+.wrap {max-width:1200px; margin:0 auto; padding:40px 48px 100px}
+
+/* ── SECTION ── */
+.sec {margin-bottom:40px}
+.sec-hdr {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:20px; padding-bottom:12px;
+  border-bottom:2px solid var(--border2);
+}
+.sec-num {
+  font-size:11px; font-weight:500;
+  color:var(--ink3); letter-spacing:.04em;
+}
+.sec-title {font-size:18px; font-weight:800; letter-spacing:-.01em}
+.sec-meta {font-size:11px; color:var(--ink3); margin-left:auto; font-weight:500}
+
+/* ── 아젠다 카드 ── */
+.agenda-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:14px; overflow:hidden;
+  border-left: 4px solid var(--ink3);
+}
+.agenda-card.decide  {border-left-color: var(--warn);}
+.agenda-card.discuss {border-left-color: var(--think);}
+.agenda-card.proceed {border-left-color: var(--done);}
+.agenda-card.notice  {border-left-color: var(--ink3);}
+
+.agenda-hdr {
+  padding:14px 22px; display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--border); background:var(--card2);
+}
+.agenda-num {
+  font-size:13px; font-weight:900; color:var(--ink);
+  background:#fff; border:1px solid var(--border2);
+  width:26px; height:26px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.agenda-title {font-size:14.5px; font-weight:800; flex:1; letter-spacing:-.01em}
+
+.agenda-tag {
+  font-size:10.5px; font-weight:800; letter-spacing:.06em;
+  padding:3px 10px; border-radius:20px;
+  flex-shrink:0;
+}
+.tag-decide  {background:var(--warnbg);  color:var(--warn);}
+.tag-discuss {background:var(--thinkbg); color:var(--think);}
+.tag-proceed {background:var(--donebg);  color:var(--done);}
+.tag-notice  {background:#e8e6e1;        color:var(--ink3);}
+
+.agenda-time {
+  font-size:11px; font-weight:700; color:var(--ink2);
+  background:#fff; border:1px solid var(--border);
+  padding:3px 10px; border-radius:6px;
+  flex-shrink:0;
+}
+
+.agenda-body {padding:18px 22px;}
+.agenda-section {margin-bottom:14px}
+.agenda-section:last-child {margin-bottom:0}
+.agenda-section-label {
+  font-size:10.5px; font-weight:700; color:var(--ink3);
+  letter-spacing:.06em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.agenda-bullet {
+  font-size:12.5px; color:var(--ink2); line-height:1.75;
+  padding-left:14px; position:relative;
+}
+.agenda-bullet::before {
+  content:'·'; position:absolute; left:4px; color:var(--ink3);
+  font-weight:700;
+}
+.agenda-bullet strong {color:var(--ink); font-weight:700}
+.agenda-bullet .em-warn  {color:var(--warn); font-weight:700}
+.agenda-bullet .em-think {color:var(--think); font-weight:700}
+.agenda-bullet .em-done  {color:var(--done); font-weight:700}
+.agenda-bullet .em-block {color:var(--block); font-weight:700}
+
+.agenda-callout {
+  background:var(--thinkbg); border:1px solid rgba(124,58,237,0.15);
+  border-radius:8px; padding:10px 14px;
+  font-size:12px; color:var(--ink2); line-height:1.65;
+  margin-top:10px;
+}
+.agenda-callout.warn {
+  background:var(--warnbg); border-color:rgba(217,119,6,0.18);
+}
+.agenda-callout strong {color:var(--ink)}
+.agenda-callout-label {
+  font-size:10.5px; font-weight:800; letter-spacing:.04em;
+  color:var(--think); margin-bottom:4px;
+}
+.agenda-callout.warn .agenda-callout-label {color:var(--warn)}
+
+/* ── 요약 바 ── */
+.summary-bar {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:14px 18px; margin-bottom:24px;
+  display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+}
+.summary-item {display:flex; align-items:center; gap:8px; font-size:12px}
+.summary-item-label {color:var(--ink3); font-weight:500}
+.summary-item-val {font-weight:700; color:var(--ink)}
+.summary-divider {width:1px; height:14px; background:var(--border2)}
+
+/* ── 푸터 ── */
+.footer-note {
+  margin-top:32px; padding:18px 22px;
+  background:var(--card); border:1px solid var(--border);
+  border-left:4px solid var(--v1);
+  border-radius:10px;
+  font-size:12px; color:var(--ink2); line-height:1.7;
+}
+.footer-note strong {color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-tag">라이프마케팅실 회의 · 아젠다</div>
+    <div class="hdr-title">4월 5주차 <em>회의 아젠다</em></div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-week">2026년 4월 30일 (목)</div>
+    <div class="hdr-meta">예상 진행시간 65분 · 6개 항목<br>작성 라이프마케팅실</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ── 요약 바 ── -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <span class="summary-item-label">결정 사안</span>
+      <span class="summary-item-val" style="color:var(--warn)">2건</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-item">
+      <span class="summary-item-label">핵심 논의</span>
+      <span class="summary-item-val" style="color:var(--think)">1건</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-item">
+      <span class="summary-item-label">진행 공유</span>
+      <span class="summary-item-val" style="color:var(--done)">1건</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-item">
+      <span class="summary-item-label">예고</span>
+      <span class="summary-item-val" style="color:var(--ink3)">2건</span>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 01 · 아젠다 ══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">01</span>
+      <span class="sec-title">아젠다</span>
+      <span class="sec-meta">결정 → 논의 → 공유/예고 순</span>
+    </div>
+
+    <!-- ① 발편한케어 V1/V2 운영 방향 확정 -->
+    <div class="agenda-card decide">
+      <div class="agenda-hdr">
+        <div class="agenda-num">1</div>
+        <div class="agenda-title">발편한케어 V1/V2 운영 방향 확정</div>
+        <span class="agenda-tag tag-decide">결정</span>
+        <span class="agenda-time">10분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">진행 방향</div>
+          <div class="agenda-bullet">V2 쇼트(<strong>26/06/14</strong>) 시점 <strong>품절 처리</strong> → V1 단독 판매 전환</div>
+          <div class="agenda-bullet">M 쇼트 시점 <strong>사이즈 표기 폐기</strong>, L 프리사이즈 운영</div>
+          <div class="agenda-bullet">L 재고 소진 안정화 이후 <strong>V1 단종 및 V2 재발주</strong></div>
+        </div>
+        <div class="agenda-section">
+          <div class="agenda-section-label">논의 포인트</div>
+          <div class="agenda-bullet">최종 확정 / 일정 / R&R 정리</div>
+          <div class="agenda-bullet">실질 목적 명문화: <span class="em-warn">'V1 매출 증대' 아닌 'V1 재고 소진'</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 목베개 V1/V2 페이지 분리 -->
+    <div class="agenda-card proceed">
+      <div class="agenda-hdr">
+        <div class="agenda-num">2</div>
+        <div class="agenda-title">목베개 V1/V2 페이지 분리 및 랜딩 변경</div>
+        <span class="agenda-tag tag-proceed">진행</span>
+        <span class="agenda-time">5분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">현황</div>
+          <div class="agenda-bullet"><span class="em-done">매출 전환이 명확히 목표 달성 흐름</span>으로 움직이는 상황</div>
+          <div class="agenda-bullet">페이지 분리 <strong>즉각 진행</strong> + 광고 랜딩 변경 운영 예정</div>
+        </div>
+        <div class="agenda-callout">
+          <div class="agenda-callout-label" style="color:var(--done)">REFERENCE</div>
+          ③ V2 확장 전략 논의 시 <strong>마케팅실 판단 근거 사례</strong>로 연결됨 — 데이터 기반으로 V2 전환을 성공시킨 트랙 레코드.
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ V2 확장 전략 재얼라인 -->
+    <div class="agenda-card discuss">
+      <div class="agenda-hdr">
+        <div class="agenda-num">3</div>
+        <div class="agenda-title">V2 확장 전략 재얼라인</div>
+        <span class="agenda-tag tag-discuss">핵심 논의</span>
+        <span class="agenda-time">25분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">마케팅실 입장</div>
+          <div class="agenda-bullet">V2 확장에 <strong>에너지 집중</strong>하고자 함</div>
+          <div class="agenda-bullet">근거: <span class="em-think">공헌이익 효율</span>, 가격 상향 대비 <span class="em-think">자연 업셀링 실적</span>, 목베개 V2 전환 성공 사례</div>
+        </div>
+        <div class="agenda-section">
+          <div class="agenda-section-label">경영진 방향성과의 간극</div>
+          <div class="agenda-bullet">현재 경영진은 <strong>V1 재고 소진 우선</strong> 취지 (1번 안건과 연결)</div>
+          <div class="agenda-bullet">장기 방향성 레벨에서 한 번 정렬 필요</div>
+        </div>
+        <div class="agenda-callout">
+          <div class="agenda-callout-label">CORE QUESTION</div>
+          <strong>장기 방향성 명확화 필요</strong> — V1 재고 소진 이후 V2 전환 시점의 기준은? 1번 안건의 세부 어조도 본 논의 결과에 따라 조정 가능.
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 바디풀고컷 출시 방향성 -->
+    <div class="agenda-card decide">
+      <div class="agenda-hdr">
+        <div class="agenda-num">4</div>
+        <div class="agenda-title">바디풀고컷 출시 방향성 결정 요청</div>
+        <span class="agenda-tag tag-decide">결정</span>
+        <span class="agenda-time">15분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">현황</div>
+          <div class="agenda-bullet"><strong>6월 말 출시 일정 딜레이</strong> / 드랍 여부 판단 필요</div>
+          <div class="agenda-bullet">현재 D2C팀 <strong>UI/UX 등 업무 리소스 지속 투입 중</strong></div>
+          <div class="agenda-bullet">방향성 확정 시점이 <span class="em-warn">리소스 효율에 직결</span></div>
+        </div>
+        <div class="agenda-section">
+          <div class="agenda-section-label">논의 포인트</div>
+          <div class="agenda-bullet">고/드랍 의사결정 기준</div>
+          <div class="agenda-bullet">결정 데드라인</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ 팔꿈치 마사지기 -->
+    <div class="agenda-card notice">
+      <div class="agenda-hdr">
+        <div class="agenda-num">5</div>
+        <div class="agenda-title">팔꿈치 마사지기 진행 공유</div>
+        <span class="agenda-tag tag-notice">예고</span>
+        <span class="agenda-time">5분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">현황</div>
+          <div class="agenda-bullet">방향성 + 콘텐츠 아이데이션 <strong>완료</strong></div>
+          <div class="agenda-bullet"><strong>차주 보고 예정</strong> &nbsp;<span style="color:var(--ink3);font-size:11px">to. 예슬님 / 수지·재연</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑥ 5월 액션플랜 -->
+    <div class="agenda-card notice">
+      <div class="agenda-hdr">
+        <div class="agenda-num">6</div>
+        <div class="agenda-title">5월 액션플랜 · 계획 공유</div>
+        <span class="agenda-tag tag-notice">예고</span>
+        <span class="agenda-time">5분</span>
+      </div>
+      <div class="agenda-body">
+        <div class="agenda-section">
+          <div class="agenda-section-label">현황</div>
+          <div class="agenda-bullet">각 팀 별 <strong>소통 진행 중</strong></div>
+          <div class="agenda-bullet">소통 완료 후 <strong>차주 공유 예정</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER NOTE ══ -->
+  <div class="footer-note">
+    <strong>회의 운영 메모</strong><br>
+    1번·4번은 본 회의에서 <strong>결정 완료</strong>를 목표로 함. 3번 핵심 논의 결과에 따라 1번 세부 어조 조정 가능. 2번은 진행 사항 공유로 짧게 정리, 5·6번은 차주 보고/공유 예고로 마무리.
+  </div>
+
+</div><!-- end .wrap -->
+
+</body>
+</html>
